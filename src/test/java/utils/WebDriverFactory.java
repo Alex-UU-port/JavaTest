@@ -15,6 +15,7 @@ public class WebDriverFactory {
         String browser = ConfigReader.get("browser").toLowerCase();
         boolean headless = ConfigReader.getBoolean("headless");
 
+
         switch (browser) {
             case "chrome":
                 return createChromeDriver(headless);
@@ -40,6 +41,9 @@ public class WebDriverFactory {
         options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
+
+        // Ждём только DOMContentLoaded, а не полную загрузку всех рекламных скриптов
+        options.setPageLoadStrategy(org.openqa.selenium.PageLoadStrategy.EAGER);
 
         return new ChromeDriver(options);
     }
