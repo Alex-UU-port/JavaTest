@@ -48,14 +48,19 @@ public class HomePage extends BasePage {
         click(politicsMenu);
     }
 
-    // Открыть поле поиска, ввести запрос и отправить форму
+    // Выполняем поиск: открываем поле, вводим запрос, отправляем форму.
+    // Клики через JS — чтобы реклама не перехватывала.
     public void search(String query) {
-        // Сначала открываем поле поиска, если оно ещё не открыто
-        click(searchButtonOpen);
+        // Открываем поле поиска
+        var openBtn = waitForPresent(searchButtonOpen);
+        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", openBtn);
+
         // Вводим текст
         type(searchInput, query);
-        // Нажимаем кнопку "Найти"
-        click(searchSubmit);
+
+        // Отправляем форму
+        var submitBtn = waitForPresent(searchSubmit);
+        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
     }
 
     // Заголовок вкладки браузера
