@@ -30,6 +30,7 @@ dependencies {
 
 tasks.test {
     useTestNG()
+    failOnNoDiscoveredTests = false
     testLogging {
         showStandardStreams = true
         events("passed", "failed", "skipped")
