@@ -63,6 +63,15 @@ public class HomePage extends BasePage {
         ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
     }
 
+    // Ссылка на первую статью на главной странице
+    private final By firstArticleLink = By.cssSelector("a[href*='.shtml']");
+
+    // Клик по первой статье на главной странице (через JS, чтобы реклама не мешала)
+    public void clickFirstArticle() {
+        var article = waitForPresent(firstArticleLink);
+        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", article);
+    }
+
     // Заголовок вкладки браузера
     public String getTitle() {
         return getPageTitle();
