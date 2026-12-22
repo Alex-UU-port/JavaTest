@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  android-emulator:
+    image: budtmo/docker-android:emulator_14.0
+    container_name: wikipedia-emulator
+    environment:
+      EMULATOR_DEVICE: "Samsung Galaxy S10"
+      WEB_VNC: "true"
+      APPIUM: "true"
+    devices:
+      - "/dev/kvm:/dev/kvm"
+    ports:
+      - "6080:6080"   # Web VNC — экран эмулятора в браузере
+      - "4723:4723"   # Appium Server
+    volumes:
+      - ./apk:/apk    # папка с APK для установки
+    restart: unless-stopped

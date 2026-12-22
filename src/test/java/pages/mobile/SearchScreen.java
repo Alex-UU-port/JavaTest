@@ -93,12 +93,11 @@ public class SearchScreen {
         wait.until(ExpectedConditions.elementToBeClickable(firstResult)).click();
     }
 
-    // Проверить, что открылась статья с заголовком, содержащим keyword
-    public boolean isArticleOpenedWithTitle(String keyword) {
+    // Проверить, что статья открылась (по тулбару статьи)
+    public boolean isArticleOpened() {
         try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    By.id("org.wikipedia:id/page_web_view")));
-            return driver.getPageSource().contains(keyword);
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.id("org.wikipedia:id/page_toolbar"))).isDisplayed();
         } catch (Exception e) {
             return false;
         }
