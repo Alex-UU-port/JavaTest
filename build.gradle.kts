@@ -29,7 +29,13 @@ dependencies {
 }
 
 tasks.test {
-    useTestNG()
+    useTestNG {
+        // Если передан -DsuiteXmlFile, используем его; иначе — все тесты
+        val suiteFile = System.getProperty("suiteXmlFile")
+        if (suiteFile != null) {
+            suites(suiteFile)
+        }
+    }
     failOnNoDiscoveredTests = false
     testLogging {
         showStandardStreams = true
