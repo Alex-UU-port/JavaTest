@@ -8,6 +8,7 @@ services:
       EMULATOR_DEVICE: "Samsung Galaxy S10"
       WEB_VNC: "true"
       APPIUM: "true"
+      DATAPARTITION: "4g"
     devices:
       - "/dev/kvm:/dev/kvm"
     ports:

@@ -41,3 +41,7 @@ bin/
 
 ### Mac OS ###
 .DS_Storeapk/*.apk
+
+
+### APK ###
+apk/*.apk
