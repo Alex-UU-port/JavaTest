@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 // Page Object экрана поиска Wikipedia.
 public class SearchScreen {
@@ -82,4 +83,25 @@ public class SearchScreen {
             return false;
         }
     }
+
+    // Кликнуть по первому результату поиска
+    public void openFirstResult() {
+        By firstResult = By.xpath(
+                "//*[@resource-id='org.wikipedia:id/search_container']" +
+                        "//android.view.View[@clickable='true']"
+        );
+        wait.until(ExpectedConditions.elementToBeClickable(firstResult)).click();
+    }
+
+    // Проверить, что открылась статья с заголовком, содержащим keyword
+    public boolean isArticleOpenedWithTitle(String keyword) {
+        try {
+            wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.id("org.wikipedia:id/page_web_view")));
+            return driver.getPageSource().contains(keyword);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 }
